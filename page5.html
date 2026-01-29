@@ -1,0 +1,52 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Весёлые задачки</title>
+<link rel="stylesheet" href="style.css">
+<script src="js/game.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+<h2>Весёлые задачки</h2>
+<img src="page5.jpg" class="page-image">
+
+<div id="score"></div>
+
+<p id="task"></p>
+
+<input id="answer" placeholder="Ответ">
+<button onclick="check()">Проверить</button>
+
+<p id="result"></p>
+
+</div>
+
+<a href="index.html" class="back">Назад</a>
+
+<script>
+showScore();
+
+const tasks = [
+{ q: "У Маши было 5 яблок. Она съела 2. Сколько осталось?", a: 3 },
+{ q: "У котёнка 3 клубка. Ему дали ещё 4. Сколько стало?", a: 7 },
+{ q: "Петя нашёл 2 конфеты, а потом ещё 2. Сколько всего?", a: 4 },
+{ q: "У зайца было 6 морковок. Он отдал 3. Сколько осталось?", a: 3 },
+{ q: "В коробке 2 игрушки, а в другой 5. Сколько всего?", a: 7 }
+];
+
+let t = tasks[Math.floor(Math.random()*tasks.length)];
+
+document.getElementById("task").innerHTML = t.q;
+
+function check() {
+let user = Number(document.getElementById("answer").value);
+if (user === t.a) success();
+else fail();
+}
+</script>
+
+</body>
+</html>

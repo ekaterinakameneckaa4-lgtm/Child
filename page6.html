@@ -1,0 +1,55 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Выбери правильный ответ</title>
+<link rel="stylesheet" href="style.css">
+<script src="js/game.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+<h2>Выбери правильный ответ</h2>
+<img src="page6.jpg" class="page-image">
+
+<div id="score"></div>
+
+<p id="question"></p>
+
+<div id="buttons"></div>
+
+<p id="result"></p>
+
+</div>
+
+<a href="index.html" class="back">Назад</a>
+
+<script>
+showScore();
+
+let a = Math.floor(Math.random()*10);
+let b = Math.floor(Math.random()*10);
+let correct = a + b;
+
+document.getElementById("question").innerHTML = `${a} + ${b} = ?`;
+
+let answers = [
+correct,
+correct + 1,
+correct - 1
+].sort(() => Math.random() - 0.5);
+
+answers.forEach(n => {
+let btn = document.createElement("button");
+btn.innerHTML = n;
+btn.onclick = () => {
+if (n === correct) success();
+else fail();
+};
+document.getElementById("buttons").appendChild(btn);
+});
+</script>
+
+</body>
+</html>

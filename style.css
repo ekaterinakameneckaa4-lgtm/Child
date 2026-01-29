@@ -1,0 +1,82 @@
+﻿body {
+font-family: "Comic Sans MS", Arial, sans-serif;
+text-align: center;
+background: linear-gradient(to bottom, #d9ecff, #f2f7ff);
+margin: 0;
+padding: 20px;
+}
+
+.container {
+background: white;
+width: 90%;
+max-width: 600px;
+margin: 20px auto;
+padding: 20px;
+border-radius: 15px;
+box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.page-image {
+width: 60%;
+max-width: 250px;
+margin: 20px auto;
+display: block;
+border-radius: 12px;
+box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+input, button {
+width: 80%;
+max-width: 300px;
+font-size: 20px;
+padding: 10px;
+margin-top: 10px;
+border-radius: 10px;
+}
+
+button {
+background: #0066cc;
+color: white;
+border: none;
+cursor: pointer;
+}
+
+button:hover {
+background: #004c99;
+}
+
+.back {
+display: inline-block;
+margin-top: 20px;
+padding: 10px 20px;
+background: #ffaa00;
+color: white;
+border-radius: 10px;
+text-decoration: none;
+}
+
+.back:hover {
+background: #cc8800;
+}
+
+#score {
+font-size: 22px;
+font-weight: bold;
+color: #008800;
+margin-bottom: 10px;
+}
+
+#result {
+font-size: 22px;
+font-weight: bold;
+margin-top: 10px;
+}
+
+@media (max-width: 480px) {
+h1, h2, h3 {
+font-size: 22px;
+}
+input, button {
+font-size: 18px;
+}
+}

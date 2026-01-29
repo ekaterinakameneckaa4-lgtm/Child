@@ -1,0 +1,49 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Сравнение чисел</title>
+<link rel="stylesheet" href="style.css">
+<script src="js/game.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+<h2>Сравни числа</h2>
+<img src="page8.jpg" class="page-image">
+
+<div id="score"></div>
+
+<p id="nums"></p>
+
+<button onclick="check('<')">&lt;</button>
+<button onclick="check('=')">=</button>
+<button onclick="check('>')">&gt;</button>
+
+<p id="result"></p>
+
+</div>
+
+<a href="index.html" class="back">Назад</a>
+
+<script>
+showScore();
+
+let a = Math.floor(Math.random()*20);
+let b = Math.floor(Math.random()*20);
+
+document.getElementById("nums").innerHTML = `${a} ? ${b}`;
+
+function check(op) {
+let correct =
+a < b ? "<" :
+a > b ? ">" : "=";
+
+if (op === correct) success();
+else fail();
+}
+</script>
+
+</body>
+</html>

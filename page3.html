@@ -1,0 +1,47 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Сложение и вычитание</title>
+<link rel="stylesheet" href="style.css">
+<script src="js/game.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+<h2>Реши пример</h2>
+<img src="page3.png" class="page-image">
+
+<div id="score"></div>
+
+<p id="example"></p>
+
+<input id="answer" placeholder="Ответ">
+<button onclick="check()">Проверить</button>
+
+<p id="result"></p>
+
+</div>
+
+<a href="index.html" class="back">Назад</a>
+
+<script>
+showScore();
+
+let a = Math.floor(Math.random()*10);
+let b = Math.floor(Math.random()*10);
+let sign = Math.random() > 0.5 ? "+" : "-";
+let correct = sign === "+" ? a + b : a - b;
+
+document.getElementById("example").innerHTML = `${a} ${sign} ${b} = ?`;
+
+function check() {
+let user = Number(document.getElementById("answer").value);
+if (user === correct) success();
+else fail();
+}
+</script>
+
+</body>
+</html>

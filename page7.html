@@ -1,0 +1,47 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Найди ошибку</title>
+<link rel="stylesheet" href="style.css">
+<script src="js/game.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+<h2>Найди ошибку</h2>
+<img src="page7.jpg" class="page-image">
+
+<div id="score"></div>
+
+<p id="example"></p>
+
+<input id="answer" placeholder="Правильный ответ">
+<button onclick="check()">Проверить</button>
+
+<p id="result"></p>
+
+</div>
+
+<a href="index.html" class="back">Назад</a>
+
+<script>
+showScore();
+
+let a = Math.floor(Math.random()*10);
+let b = Math.floor(Math.random()*10);
+let wrong = a + b + (Math.random() > 0.5 ? 1 : -1);
+let correct = a + b;
+
+document.getElementById("example").innerHTML = `${a} + ${b} = ${wrong}`;
+
+function check() {
+let user = Number(document.getElementById("answer").value);
+if (user === correct) success();
+else fail();
+}
+</script>
+
+</body>
+</html>

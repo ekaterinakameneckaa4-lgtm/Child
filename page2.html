@@ -1,0 +1,50 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Игра с числами</title>
+<link rel="stylesheet" href="style.css">
+<script src="js/game.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+<h2>Напиши число цифрами</h2>
+<img src="page2.jpg" class="page-image">
+
+<div id="score"></div>
+
+<p id="word"></p>
+
+<input id="answer" placeholder="Введите число">
+<button onclick="check()">Проверить</button>
+
+<p id="result"></p>
+
+</div>
+
+<a href="index.html" class="back">Назад</a>
+
+<script>
+showScore();
+
+const numbers = {
+"один": 1, "два": 2, "три": 3, "четыре": 4, "пять": 5,
+"шесть": 6, "семь": 7, "восемь": 8, "девять": 9, "десять": 10
+};
+
+let words = Object.keys(numbers);
+let current = words[Math.floor(Math.random() * words.length)];
+
+document.getElementById("word").innerHTML = "Число словами: <b>" + current + "</b>";
+
+function check() {
+let user = Number(document.getElementById("answer").value);
+if (user === numbers[current]) success();
+else fail();
+}
+</script>
+
+</body>
+</html>

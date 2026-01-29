@@ -1,0 +1,60 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Таблица умножения</title>
+<link rel="stylesheet" href="style.css">
+<script src="js/game.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+<h2>Таблица умножения</h2>
+<img src="page4.png" class="page-image">
+
+<div id="score"></div>
+
+<table>
+<script>
+for (let i = 1; i <= 10; i++) {
+document.write("<tr>");
+for (let j = 1; j <= 10; j++) {
+document.write(`<td>${i*j}</td>`);
+}
+document.write("</tr>");
+}
+</script>
+</table>
+
+<h3>Реши пример</h3>
+
+<p id="example"></p>
+
+<input id="answer" placeholder="Ответ">
+<button onclick="check()">Проверить</button>
+
+<p id="result"></p>
+
+</div>
+
+<a href="index.html" class="back">Назад</a>
+
+<script>
+showScore();
+
+let a = Math.floor(Math.random()*10)+1;
+let b = Math.floor(Math.random()*10)+1;
+let correct = a * b;
+
+document.getElementById("example").innerHTML = `${a} ? ${b} = ?`;
+
+function check() {
+let user = Number(document.getElementById("answer").value);
+if (user === correct) success();
+else fail();
+}
+</script>
+
+</body>
+</html>
